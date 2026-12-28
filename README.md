@@ -31,7 +31,7 @@
 | **Overview** | [Screenshots](#screenshots) &middot; [Features](#features) |
 | **Setup** | [Prerequisites](#prerequisites) &middot; [Running the App](#running-the-app) &middot; [Option A: Docker Compose with Traefik (Recommended)](#option-a-docker-compose-with-traefik-recommended) &middot; [Option B: The Published Image](#option-b-the-published-image) &middot; [Option C: Locally (Bare Metal)](#option-c-locally-bare-metal) &middot; [Configuration](#configuration) |
 | **Your data** | [Import and Export](#import-and-export) &middot; [Backing Up](#backing-up) &middot; [Moving from the Old App](#moving-from-the-old-app) |
-| **Reference** | [API Reference](#api-reference) &middot; [Verification & Testing](#verification--testing) |
+| **Reference** | [API Reference](#api-reference) &middot; [Verification & Testing](#verification--testing) &middot; [License](#license) |
 
 <br>
 
@@ -224,4 +224,8 @@ npm test
 
 The tests start the built app with a stand-in for TMDB and their own throwaway database, so they need no key and leave your library alone.
 
-This product uses the [TMDB](https://www.themoviedb.org) API but is not endorsed or certified by TMDB.
+<br>
+
+## License
+
+[MIT](LICENSE). This product uses the [TMDB](https://www.themoviedb.org) API but is not endorsed or certified by TMDB.
