@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Neutral on purpose: posters and film stills bring the colour. Hues only mark status and ratings. */
+@theme {
+  --color-bg: #0f1215;
+  --color-panel: #181c21;
+  --color-raised: #252b32;
+  --color-line: #2c333b;
+  --color-edge: #6d7884;
+  --color-ink: #f3f5f7;
+  --color-muted: #a7b0ba;
+  --color-gold: #f7bd4b;
+  --color-watchlist: #f3f5f7;
+  --color-watching: #6cb4ff;
+  --color-watched: #52cc8f;
+  --color-dropped: #a7b0ba;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 1.5rem 1rem 3rem;
+  }
+  @media (min-width: 48rem) {
+    .page {
+      padding: 2rem 2.5rem 4rem;
+    }
+  }
+  .page-title {
+    font-size: 2rem;
+  }
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    font-weight: 600;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+  .button:hover:not(:disabled) {
+    background: #fff;
+  }
+  .button:disabled {
+    opacity: 0.5;
+  }
+  .button-quiet {
+    background: var(--color-raised);
+    color: var(--color-ink);
+  }
+  .button-quiet:hover:not(:disabled) {
+    background: #333b44;
+  }
+
+  .field {
+    min-height: 44px;
+    width: 100%;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-edge);
+    background: var(--color-panel);
+    color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.2rem;
+    text-overflow: ellipsis;
+    background: var(--color-panel)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a7b0ba' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      right 0.8rem center no-repeat;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-edge);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* One row in a menu */
+  .menu-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    border-radius: 10px;
+    text-align: left;
+  }
+  .menu-row:hover:not(:disabled) {
+    background: var(--color-raised);
+  }
+  .menu-row:disabled {
+    opacity: 0.45;
+  }
+
+  /* A sheet from the bottom on phones, a centred box elsewhere */
+  dialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100vw;
+    max-height: 90dvh;
+    padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    background: var(--color-panel);
+    color: var(--color-ink);
+  }
+  @media (min-width: 40rem) {
+    dialog {
+      margin: auto;
+      width: 27rem;
+      border-radius: 20px;
+    }
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.65);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: rise 0.18s ease-out;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+}

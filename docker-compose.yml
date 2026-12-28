@@ -1,0 +1,39 @@
+services:
+  # http://movies.localhost, through the Traefik container on the "proxy" network.
+  app:
+    image: ghcr.io/swayam5342/matinee:latest
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file: .env
+    environment:
+      SITE_URL: http://movies.localhost
+      MONGODB_URI: mongodb://mongo:27017/matinee
+      # A container does not know this computer's region or time zone.
+      COUNTRY: ${COUNTRY:-IN}
+      TZ: ${TZ:-Asia/Kolkata}
+    networks:
+      - default
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: proxy
+      traefik.http.routers.matinee.rule: Host(`movies.localhost`)
+      traefik.http.routers.matinee.entrypoints: web
+      traefik.http.services.matinee.loadbalancer.server.port: "3000"
+
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo:/data/db
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  mongo:
