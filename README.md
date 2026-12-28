@@ -99,10 +99,7 @@ Open <http://movies.localhost>. The app and its database start again with Docker
 
 ### Option B: The Published Image
 
-Needs no Traefik and no clone. Each push to `main` publishes `ghcr.io/swayam5342/matinee:latest` for `linux/amd64`.
-
-> [!NOTE]
-> While the package is private, sign in first with `docker login ghcr.io`, using a GitHub token with the `read:packages` scope as the password.
+Needs no Traefik and no clone. Each push to `main` publishes `ghcr.io/swayam5342/matinee:latest` for `linux/amd64`. Releases are also tagged by version, such as `1.0.0`.
 
 ```bash
 docker network create matinee
