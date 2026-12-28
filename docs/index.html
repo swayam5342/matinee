@@ -78,7 +78,7 @@
           <pre tabindex="0" aria-label="compose.yaml"><code>name: matinee
 services:
   app:
-    build: https://github.com/swayam5342/matinee.git
+    image: ghcr.io/swayam5342/matinee:latest
     restart: unless-stopped
     ports:
       - "127.0.0.1:3210:3000"
