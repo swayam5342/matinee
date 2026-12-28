@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matinee: your watchlist, on your own computer</title>
+<meta name="description" content="A private catalogue of the movies and series you want to watch, are watching and have seen. Runs on your own computer, with no account.">
+<link rel="canonical" href="https://github.swayam.li/matinee/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matinee">
+<meta property="og:description" content="Your watchlist, on your own computer.">
+<meta property="og:url" content="https://github.swayam.li/matinee/">
+<meta property="og:image" content="https://github.swayam.li/matinee/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1215">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./">Matinee</a>
+  <nav aria-label="Main">
+    <a href="#setup">Set up</a>
+    <a href="https://github.com/swayam5342/matinee">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Your watchlist, on your own computer</h1>
+    <p>Matinee keeps track of the movies and series you want to watch, are watching and have seen. There is no account, and your library stays with you.</p>
+    <div class="actions">
+      <a class="button" href="#setup">Set it up</a>
+      <a class="button quiet" href="https://github.com/swayam5342/matinee">View the code</a>
+    </div>
+  </section>
+
+  <img class="shot" src="home.webp" width="1424" height="900" fetchpriority="high" alt="The home page: a film picked from the watchlist, with recently added titles below it">
+
+  <section class="pair">
+    <div>
+      <h2>Everything about a title in one place</h2>
+      <p>See the plot, the cast and where it is streaming in your country. Beside it, keep your own status, rating, watch dates and notes.</p>
+    </div>
+    <img class="shot" src="title.webp" width="1424" height="900" loading="lazy" alt="The page for Avengers: Endgame, with where to watch, the cast, and a panel for status, rating, dates and notes">
+  </section>
+
+  <section class="pair flip">
+    <div>
+      <h2>Suggestions that say why</h2>
+      <p>Rate something 4 stars or higher and similar titles appear, each naming the one it is based on. Dismiss a suggestion and it stays gone.</p>
+    </div>
+    <img class="shot" src="discover.webp" width="1424" height="900" loading="lazy" alt="The Discover page: posters, each saying which liked title it is based on">
+  </section>
+
+  <section class="more">
+    <h2>What else it does</h2>
+    <dl>
+      <div><dt>Episodes</dt><dd>Tick off an episode or a whole season. Home shows the next one to watch and when new ones air.</dd></div>
+      <div><dt>Collections</dt><dd>Group titles into lists, in the order you choose.</dd></div>
+      <div><dt>Stats</dt><dd>Hours watched, favourite genres, and the actors you have seen most.</dd></div>
+      <div><dt>Import and export</dt><dd>Bring in your Letterboxd or IMDb files, and download your library as CSV.</dd></div>
+    </dl>
+  </section>
+
+  <section class="setup" id="setup">
+    <h2>Set it up</h2>
+    <ol>
+      <li>
+        <h3>Get two free things</h3>
+        <p>Install <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>, and copy the 32-character API Key from <a href="https://www.themoviedb.org/settings/api">your TMDB settings</a>.</p>
+      </li>
+      <li>
+        <h3>Save this as compose.yaml in a new folder</h3>
+        <p>Put in your key, your two-letter country and your time zone.</p>
+        <div class="code">
+          <pre tabindex="0" aria-label="compose.yaml"><code>name: matinee
+services:
+  app:
+    build: https://github.com/swayam5342/matinee.git
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3210:3000"
+    environment:
+      TMDB_API_KEY: YOUR_KEY
+      COUNTRY: IN
+      TZ: Asia/Kolkata
+      MONGODB_URI: mongodb://mongo:27017/matinee
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - library:/data/db
+volumes:
+  library:</code></pre>
+          <button class="button quiet copy" type="button" hidden>Copy</button>
+        </div>
+      </li>
+      <li>
+        <h3>Start it from that folder</h3>
+        <div class="code">
+          <pre tabindex="0" aria-label="Command"><code>docker compose up -d</code></pre>
+          <button class="button quiet copy" type="button" hidden>Copy</button>
+        </div>
+        <p>Then open <code>http://localhost:3210</code>. It starts again with Docker from then on.</p>
+      </li>
+    </ol>
+    <p class="note">Matinee has no login, so keep it on your own computer. The file above does not accept connections from other devices.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Free and open source under the <a href="https://github.com/swayam5342/matinee/blob/main/LICENSE">MIT license</a>.</p>
+    <p>This product uses the <a href="https://www.themoviedb.org">TMDB</a> API but is not endorsed or certified by TMDB.</p>
+  </div>
+</footer>
+
+<script>
+  for (const button of document.querySelectorAll(".copy")) {
+    if (!navigator.clipboard) break;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const text = button.parentElement.querySelector("code").textContent;
+      button.textContent = await navigator.clipboard.writeText(text).then(() => "Copied", () => "Copy failed");
+      setTimeout(() => (button.textContent = "Copy"), 2000);
+    });
+  }
+</script>
+</body>
+</html>

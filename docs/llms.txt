@@ -1,0 +1,13 @@
+# Matinee
+
+> A private catalogue of the movies and series one person wants to watch, is watching and has seen. It runs on their own computer with Docker, has no login, and gets title details from TMDB. Written in TypeScript with Next.js and MongoDB, under the MIT license.
+
+## Docs
+
+- [Home page](https://github.swayam.li/matinee/): what it does, with screenshots and a Compose file to run it
+- [README](https://raw.githubusercontent.com/swayam5342/matinee/main/README.md): setup options, configuration, backups and the API
+
+## Source
+
+- [Repository](https://github.com/swayam5342/matinee): the code
+- [Releases](https://github.com/swayam5342/matinee/releases): versions and what changed

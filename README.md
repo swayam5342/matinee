@@ -14,7 +14,7 @@
 [![Docker](https://img.shields.io/badge/run%20with-Docker%20Compose-4cb3f0?style=flat-square&logo=docker&logoColor=white&labelColor=0d3a55)](#option-a-docker-compose-with-traefik-recommended)
 [![Image](https://img.shields.io/badge/image-ghcr.io-4cb3f0?style=flat-square&logo=github&logoColor=white&labelColor=0d3a55)](#option-b-the-published-image)
 
-[Features](#features) &nbsp;&middot;&nbsp; [Setup](#running-the-app) &nbsp;&middot;&nbsp; [Configuration](#configuration) &nbsp;&middot;&nbsp; [Back Up](#backing-up) &nbsp;&middot;&nbsp; [API](#api-reference)
+[**Website**](https://github.swayam.li/matinee/) &nbsp;&middot;&nbsp; [Features](#features) &nbsp;&middot;&nbsp; [Setup](#running-the-app) &nbsp;&middot;&nbsp; [Configuration](#configuration) &nbsp;&middot;&nbsp; [Back Up](#backing-up) &nbsp;&middot;&nbsp; [API](#api-reference)
 
 <br>
 
