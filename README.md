@@ -16,6 +16,10 @@
 
 [Features](#features) &nbsp;&middot;&nbsp; [Setup](#running-the-app) &nbsp;&middot;&nbsp; [Configuration](#configuration) &nbsp;&middot;&nbsp; [Back Up](#backing-up) &nbsp;&middot;&nbsp; [API](#api-reference)
 
+<br>
+
+<img src="docs/home.webp" width="900" alt="The home page: a film picked from the watchlist, with recently added titles below it">
+
 </div>
 
 <br>
@@ -24,10 +28,18 @@
 
 | | |
 | :--- | :--- |
-| **Overview** | [Features](#features) |
+| **Overview** | [Screenshots](#screenshots) &middot; [Features](#features) |
 | **Setup** | [Prerequisites](#prerequisites) &middot; [Running the App](#running-the-app) &middot; [Option A: Docker Compose with Traefik (Recommended)](#option-a-docker-compose-with-traefik-recommended) &middot; [Option B: The Published Image](#option-b-the-published-image) &middot; [Option C: Locally (Bare Metal)](#option-c-locally-bare-metal) &middot; [Configuration](#configuration) |
 | **Your data** | [Import and Export](#import-and-export) &middot; [Backing Up](#backing-up) &middot; [Moving from the Old App](#moving-from-the-old-app) |
 | **Reference** | [API Reference](#api-reference) &middot; [Verification & Testing](#verification--testing) |
+
+<br>
+
+## Screenshots
+
+| A title | Discover |
+| :---: | :---: |
+| <img src="docs/title.webp" alt="A film's page: plot, where to watch, cast, and a panel for status, rating, dates and notes"> | <img src="docs/discover.webp" alt="The Discover page: suggestions, each saying which liked title it is based on"> |
 
 <br>
 
